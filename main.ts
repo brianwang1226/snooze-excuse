@@ -1,16 +1,18 @@
-// The Funniest One-Line Excuse for Hitting Snooze (make.fun entry)
-// Gate 1-120 characters, one line. Verified length: 68 chars, one line, checked 2026-12-16, submit run.
+// Snooze excuse entry: a tiny courtroom drama where the pillow wins a recess.
+// Writes the entry text to the make.fun output directory.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const line =
-  "My pillow sued the alarm for noise. Court granted a 9-minute recess.";
+const line = "My pillow sued the alarm for noise. Court granted a 9-minute recess.";
 
-const n = [...line].length;
-if (n < 1 || n > 120 || line.includes("\n")) {
-  throw new Error(`entry must be one line of 1-120 chars, got ${n}`);
+const length = [...line].length;
+if (length < 1 || length > 120) {
+  throw new Error(`entry length ${length} is outside 1-120`);
+}
+if (line.includes("\n") || line.includes("\r")) {
+  throw new Error("entry must be a single line");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), line, "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), line, "utf8");
